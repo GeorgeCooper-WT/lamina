@@ -54,7 +54,7 @@ Standard maintenance practices now maintain the underlying registry. Logging vis
 - **Live bill of materials:** reflects the current registry state, configurable exports on demand from the full site, down to specific sub-sections.
 - **Discrepancy log:** flags source conflicts at the point of ingestion. Resolve to build an accurate database.
 - **Issue flagging:** ties a real-world concern (a failing inverter, damaged fencing) directly to the affected component, notified to the team.
-- **Maintenance logging:** record visits, repairs, and replacements on to the registry. A maintenance log which maintains the accuracy of all data sources keeping the as-built record aligned with what's actually installed.
+- **Maintenance logging:** records visits, repairs, and replacements on to the registry. A maintenance log which maintains the accuracy of all data sources keeping the as-built record aligned with what's actually installed.
 - **Historical database:** changes are recorded, not overwritten, every update to the registry preserves what came before. View the site as it is now, or reconstruct its state at any point in time. Version control for physical infrastructure.
 
 *Note: Lamina is an active, early-stage development. The features listed above are the first set of ideas implemented on top of the registry. The underlying architecture is open and adaptable, enabling expansion of features and refinement based on what proves to be most valuable.*
