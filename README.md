@@ -46,6 +46,8 @@ Reconciled data is written into a relational database that preserves the site's 
 4. Maintain the registry.
 Standard maintenance practices now maintain the underlying registry. Logging visits, repairs, and replacements automatically keeps site documentation up to date and prevents data drift, without a new dedicated workflow.
 
+<br>
+
 ### Features Built on the Registry
 
 - **Topology view:** a navigable map of the site's full electrical structure, down to individual component specs.
@@ -54,6 +56,8 @@ Standard maintenance practices now maintain the underlying registry. Logging vis
 - **Issue flagging:** ties a real-world concern (a failing inverter, damaged fencing) directly to the affected component, notified to the team.
 - **Maintenance logging:** records visits, repairs, and replacements against the registry. A maintenance log which maintains the accuracy of all datasources keeping the as-built record aligned with what's actually installed.
 - **Historical database:** changes are recorded, not overwritten, every update to the registry preserves what came before. View the site as it is now, or reconstruct its state at any point in time. Version control for physical infrastructure.
+
+<br>
 
 ### Example Input
 
