@@ -37,13 +37,13 @@ A solar array is a live, ever-changing asset, yet it is currently managed with s
 <br>
 
 ## How Lamina Works
-1. Ingest what you already have.
+1. **Ingest what you already have.**
 SLDs, BOMs, and maintenance logs, as PDFs, scanned drawings, or spreadsheets, in whatever format they currently exist. Lamina reads them directly using vision-language models and OCR, with no manual re-entry required.
-2. Reconcile the sources against each other.
+2. **Reconcile the sources against each other.**
 Documents are cross-referenced against one another as they're read. Where sources agree, that data is trusted. Where they conflict, or where a component appears in one source but not another, it's surfaced for a human to confirm the correct value. This keeps onboarding fast, without asserting certainty the extraction doesn't actually have.
-3. Build one structured registry.
+3. **Build one structured registry.**
 Reconciled data is written into a relational database that preserves the site's real electrical hierarchy: transformers → inverters → DC combiners → strings. The output isn't a document, it's a live, queryable model of the site as it currently stands and previously stood.
-4. Maintain the registry.
+4. **Maintain the registry.**
 Standard maintenance practices now maintain the underlying registry. Logging visits, repairs, and replacements automatically keeps site documentation up to date and prevents data drift, without a new dedicated workflow.
 
 <br>
@@ -54,8 +54,10 @@ Standard maintenance practices now maintain the underlying registry. Logging vis
 - **Live bill of materials:** reflects the current registry state, configurable exports on demand from the full site, down to specific sub-sections.
 - **Discrepancy log:** flags source conflicts at the point of ingestion. Resolve to build an accurate database.
 - **Issue flagging:** ties a real-world concern (a failing inverter, damaged fencing) directly to the affected component, notified to the team.
-- **Maintenance logging:** records visits, repairs, and replacements against the registry. A maintenance log which maintains the accuracy of all datasources keeping the as-built record aligned with what's actually installed.
+- **Maintenance logging:** record visits, repairs, and replacements on to the registry. A maintenance log which maintains the accuracy of all data sources keeping the as-built record aligned with what's actually installed.
 - **Historical database:** changes are recorded, not overwritten, every update to the registry preserves what came before. View the site as it is now, or reconstruct its state at any point in time. Version control for physical infrastructure.
+
+*Note: Lamina is an active, early-stage development. The features listed above are the first set of ideas implemented on top of the registry. The underlying architecture is open and adaptable, enabling expansion of features and refinement based on what proves to be most valuable.*
 
 <br>
 
@@ -78,3 +80,8 @@ Standard maintenance practices now maintain the underlying registry. Logging vis
 </p>
 
 <br>
+<br>
+
+<p align="center">
+  © 2026 Lamina / George Cooper. Built for technical validation and industry feedback.
+</p>
