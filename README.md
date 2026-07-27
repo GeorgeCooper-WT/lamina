@@ -31,6 +31,11 @@ That investigation is expensive. It slows down maintenance, complicates audits, 
 
 <br>
 
+## The Objective
+A solar array is a live, ever-changing asset, yet it is currently managed with static, fragmented documentation. Lamina's goal is to shift the industry away from relying on separated documents (SLDs, BOMs, maintenance logs) to a single, relational data source from which all required documentation is dynamically derived when needed, bringing modern version control from the software industry and applying it to physical renewable infrastructure.
+
+<br>
+
 ## How Lamina Works
 1. Ingest what you already have.
 SLDs, BOMs, and maintenance logs, as PDFs, scanned drawings, or spreadsheets, in whatever format they currently exist. Lamina reads them directly using vision-language models and OCR, with no manual re-entry required.
