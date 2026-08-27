@@ -7,7 +7,7 @@
 <br>
 
 <p align="center">
-  <a href="https://youtu.be/z3lXZdVrZb8">
+  <a href="https://www.youtube.com/watch?v=81rU7Vd5Z_M">
     <img src="assets/lamina-demo-project-thumbnail.png" alt="Lamina Product Overview Video" width="70%">
   </a>
   <br>
