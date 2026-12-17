@@ -34,7 +34,7 @@ Over time, answering *"what hardware is actually installed downstream of this br
 Lamina models physical solar infrastructure across three decoupled layers so field interventions do not corrupt plant topology:
 
 1. **Topological Slots vs. Physical Units**  
-   Stable functional positions in the electrical graph (such as `INV_01` and its upstream/downstream AC/DC connections) are decoupled from serialized hardware and manufacturer datasheets. When an inverter is swapped in the field, the topological slot and downstream wiring stay intact while time-bound assignments record which physical unit occupied that slot over time.
+   Stable functional positions in the electrical graph (such as `INV_01` and its upstream/downstream AC/DC connections) are decoupled from serialised hardware and manufacturer datasheets. When an inverter is swapped in the field, the topological slot and downstream wiring stay intact while time-bound assignments record which physical unit occupied that slot over time.
 
 2. **Typed Electrical & Modeling Schemas (`/schemas`)**  
    Rather than storing equipment metadata as unstructured text blobs, core power-train devices carry typed electrical, thermal, and mechanical parameters (MPPT windows, clipping boundaries, NOCT curves, bifaciality, LID vs. linear degradation, and conductor sizing). See [`schemas/`](./schemas) for the public Pydantic payload definitions.
