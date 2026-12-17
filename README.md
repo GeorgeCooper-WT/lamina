@@ -9,7 +9,7 @@ Live platform & interactive 30MWp demo site → **[lamina.energy](https://www.la
 <br>
 
 <p align="center">
-  <img src="assets/topology_view.png" alt="Lamina 30MWp Radial Topology View" width="90%">
+  <img src="assets/topology_view_light.png" alt="Lamina 30MWp Radial Topology View" width="90%">
   <br>
   <em>Interactive 30MWp electrical topology graph with point-in-time state selection ("As of Today")</em>
 </p>
