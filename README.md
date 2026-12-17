@@ -27,7 +27,7 @@ Over time, answering *"what hardware is actually installed downstream of this br
 
 **Lamina** is working to open accurate site state data: a temporal relational state layer, making physical asset context queryable by engineering teams, external software stacks, and AI agents.
 
----
+<br>
 
 ## Core Data Architecture
 
@@ -42,7 +42,7 @@ Lamina models physical solar infrastructure across three decoupled layers so fie
 3. **Append-Only Temporal Ledger**  
    Every document extraction, human reconciliation, and maintenance event writes to an immutable change feed capturing both **`effective_on`** (when the change physically occurred on site) and **`recorded_at`** (when it was committed to the registry). Modeled around SQL:2011 (ISO/IEC 9075-2) bitemporal semantics, this supports point-in-time state reconstruction and auditing.
 
----
+<br>
 
 ## Platform Workflow
 
@@ -56,7 +56,7 @@ Lamina models physical solar infrastructure across three decoupled layers so fie
    * **Documents:** Source drawings, datasheets, and field records linked directly to the entities they substantiate.
 4. **Share & integrate:** Expose verified topology, point-in-time components, and typed equipment specifications via structured exports and API endpoints so forecasting models, analytics pipelines, O&M teams, and AI agents operate on live physical state rather than stale commissioning files.
 
----
+<br>
 
 ## Repository Contents
 
@@ -70,6 +70,8 @@ This repository documents Lamina's domain architecture and publishes the typed e
 └── schemas/
     └── specs.py               # Typed Pydantic equipment specification schemas
 ```
+
+<br>
 
 ---
 
