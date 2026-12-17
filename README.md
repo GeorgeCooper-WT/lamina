@@ -18,7 +18,7 @@ Live platform & interactive 30MWp demo site → **[lamina.energy](https://www.la
 
 ## Overview
 
-C&I and Utility Scale solar assets change continuously over a 30-year operating life, yet their physical configuration is still managed across static, disconnected sources:
+C&I and utility-scale solar assets change continuously over a 30-year operating life, yet their physical configuration is still managed across static, disconnected sources:
 * **Single Line Diagrams (SLDs)** capture electrical connectivity at commissioning, frozen as PDFs or CAD exports.
 * **Bills of Materials (BOMs) & Datasheets** live in separate handover folders, often compiled by different EPC sub-teams with mismatched naming conventions.
 * **CMMS & Maintenance Logs** record inverter RMAs, breaker trips, fuse changes, and string reconfigurations in isolation—rarely propagating back into the as-built SLD or BOM.
@@ -36,11 +36,11 @@ Lamina models physical solar infrastructure across three decoupled layers so fie
 1. **Topological Slots vs. Physical Units**  
    Stable functional positions in the electrical graph (such as `INV_01` and its upstream/downstream AC/DC connections) are decoupled from serialised hardware and manufacturer datasheets. When an inverter is swapped in the field, the topological slot and downstream wiring stay intact while time-bound assignments record which physical unit occupied that slot over time.
 
-2. **Typed Electrical & Modeling Schemas (`/schemas`)**  
+2. **Typed Electrical & Modelling Schemas (`/schemas`)**  
    Rather than storing equipment metadata as unstructured text blobs, core power-train devices carry typed electrical, thermal, and mechanical parameters (MPPT windows, clipping boundaries, NOCT curves, bifaciality, LID vs. linear degradation, and conductor sizing). See [`schemas/`](./schemas) for the public Pydantic payload definitions.
 
 3. **Append-Only Temporal Ledger**  
-   Every document extraction, human reconciliation, and maintenance event writes to an immutable change feed capturing both **`effective_on`** (when the change physically occurred on site) and **`recorded_at`** (when it was committed to the registry). Modeled around SQL:2011 (ISO/IEC 9075-2) bitemporal semantics, this supports point-in-time state reconstruction and auditing.
+   Every document extraction, human reconciliation, and maintenance event writes to an immutable change feed capturing both **`effective_on`** (when the change physically occurred on site) and **`recorded_at`** (when it was committed to the registry). Modelled around SQL:2011 (ISO/IEC 9075-2) bitemporal semantics, this supports point-in-time state reconstruction and auditing.
 
 <br>
 
@@ -51,8 +51,8 @@ Lamina models physical solar infrastructure across three decoupled layers so fie
 3. **Operate & query one live registry:**
    * **Topology:** Navigable radial and orthogonal electrical hierarchy views with connected capacity rollups and point-in-time (`As of`) inspection.
    * **Components:** Live, filterable Bill of Materials tracking installed units, spare stock, RMA status, and warranty expiries. Configurable down to specific sub-sections and exportable to CSV.
-   * **Ledger:** Immutable & bi-temporal history of site mutations, actors, and commissioning-to-present diffs.
-   * **Data & Due Diligence:** Data completeness overviews, flagging missing site context. Documentation due-diligence, flagging diffs between live site state and the state at time of commissioning.
+   * **Ledger:** Immutable, bitemporal history of site mutations, actors, and commissioning-to-present diffs.
+   * **Data & Due Diligence:** Data completeness overviews, flagging missing site context. Documentation due diligence, flagging diffs between live site state and the state at time of commissioning.
    * **Documents:** Source drawings, datasheets, and field records linked directly to the entities they substantiate.
 4. **Share & integrate:** Expose verified topology, point-in-time components, and typed equipment specifications via structured exports and API endpoints so forecasting models, analytics pipelines, O&M teams, and AI agents operate on live physical state rather than stale commissioning files.
 
