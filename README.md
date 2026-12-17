@@ -1,87 +1,78 @@
-# Lamina | Product Overview
+# Lamina
 
 <br>
 
-*Bringing Version Control to Solar*
+**Version-controlled electrical topology and equipment state database for solar assets.**
+
+Live platform & interactive 30MWp demo site → **[lamina.energy](https://www.lamina.energy)**
 
 <br>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=81rU7Vd5Z_M">
-    <img src="assets/lamina-demo-project-thumbnail.png" alt="Lamina Product Overview Video" width="70%">
-  </a>
+  <img src="assets/topology_view.png" alt="Lamina 30MWp Radial Topology View" width="90%">
   <br>
-  <em>90-second demo overview of Lamina</em>
+  <em>Interactive 30MWp electrical topology graph with point-in-time state selection ("As of Today")</em>
 </p>
 
 <br>
 
-## The Problem
-Utility-scale solar sites are documented in pieces. Those pieces don't talk to each other.
+## Overview
 
-A Single Line Diagram (SLD) is drawn once, typically as-built at commissioning. A Bill of Materials (BOM) is written separately, often by a different team, at a different time. As the site ages, maintenance logs record what's actually been repaired, replaced, or reconfigured, but that record lives in isolation too, rarely making its way back into the original SLD or BOM.
+C&I and Utility Scale solar assets change continuously over a 30-year operating life, yet their physical configuration is still managed across static, disconnected sources:
+* **Single Line Diagrams (SLDs)** capture electrical connectivity at commissioning, frozen as PDFs or CAD exports.
+* **Bills of Materials (BOMs) & Datasheets** live in separate handover folders, often compiled by different EPC sub-teams with mismatched naming conventions.
+* **CMMS & Maintenance Logs** record inverter RMAs, breaker trips, fuse changes, and string reconfigurations in isolation—rarely propagating back into the as-built SLD or BOM.
 
-The result: three sources of truth, each fragmented and frozen at a different moment, none of them reconciled with the others.
+Over time, answering *"what hardware is actually installed downstream of this breaker right now, what are its electrical limits, and when did it change?"* becomes an investigation rather than a simple query. 
 
-Over time, this gap compounds. A component fails and gets replaced, the maintenance log says so, but the SLD still shows the original part. A discrepancy between the SLD and BOM goes unnoticed at commissioning and is never corrected. Multiply this across hundreds of transformers, inverters, and combiner boxes over a site's operating life, and the honest answer to "what does this site actually look like right now?" stops being a simple lookup, it becomes an investigation.
+**Lamina** is working to open accurate site state data: a temporal relational state layer, making physical asset context queryable by engineering teams, external software stacks, and AI agents.
 
-That investigation is expensive. It slows down maintenance, complicates audits, creates risk during ownership transfers, and means asset managers are often making decisions on data that was accurate once, but isn't anymore.
+---
 
-**Lamina exists to close that gap.**
+## Core Data Architecture
 
-<br>
+Lamina models physical solar infrastructure across three decoupled layers so field interventions do not corrupt plant topology:
 
-## The Objective
-A solar array is a live, ever-changing asset, yet it is currently managed with static, fragmented documentation. Lamina's goal is to shift the industry away from relying on separated documents (SLDs, BOMs, maintenance logs) to a single, relational data source from which all required documentation is dynamically derived when needed, bringing modern version control from the software industry and applying it to physical renewable infrastructure.
+1. **Topological Slots vs. Physical Units**  
+   Stable functional positions in the electrical graph (such as `INV_01` and its upstream/downstream AC/DC connections) are decoupled from serialized hardware and manufacturer datasheets. When an inverter is swapped in the field, the topological slot and downstream wiring stay intact while time-bound assignments record which physical unit occupied that slot over time.
 
-<br>
+2. **Typed Electrical & Modeling Schemas (`/schemas`)**  
+   Rather than storing equipment metadata as unstructured text blobs, core power-train devices carry typed electrical, thermal, and mechanical parameters (MPPT windows, clipping boundaries, NOCT curves, bifaciality, LID vs. linear degradation, and conductor sizing). See [`schemas/`](./schemas) for the public Pydantic payload definitions.
 
-## How Lamina Works
-1. **Ingest what you already have.**
-SLDs, BOMs, and maintenance logs, as PDFs, scanned drawings, or spreadsheets, in whatever format they currently exist. Lamina reads them directly using vision-language models and OCR, with no manual re-entry required.
-2. **Reconcile the sources against each other.**
-Documents are cross-referenced against one another as they're read. Where sources agree, that data is trusted. Where they conflict, or where a component appears in one source but not another, it's surfaced for a human to confirm the correct value. This keeps onboarding fast, without asserting certainty the extraction doesn't actually have.
-3. **Build one structured registry.**
-Reconciled data is written into a relational database that preserves the site's real electrical hierarchy: transformers → inverters → DC combiners → strings. The output isn't a document, it's a live, queryable model of the site as it currently stands and previously stood.
-4. **Maintain the registry.**
-Standard maintenance practices now maintain the underlying registry. Logging visits, repairs, and replacements automatically keeps site documentation up to date and prevents data drift, without a new dedicated workflow.
+3. **Append-Only Temporal Ledger**  
+   Every document extraction, human reconciliation, and maintenance event writes to an immutable change feed capturing both **`effective_on`** (when the change physically occurred on site) and **`recorded_at`** (when it was committed to the registry). Modeled around SQL:2011 (ISO/IEC 9075-2) bitemporal semantics, this supports point-in-time state reconstruction and auditing.
 
-<br>
+---
 
-### Features Built on the Registry
+## Platform Workflow
 
-- **Topology view:** a navigable map of the site's full electrical structure, down to individual component specs.
-- **Live bill of materials:** reflects the current registry state, configurable exports on demand from the full site, down to specific sub-sections.
-- **Discrepancy log:** flags source conflicts at the point of ingestion. Resolve to build an accurate database.
-- **Issue flagging:** ties a real-world concern (a failing inverter, damaged fencing) directly to the affected component, notified to the team.
-- **Maintenance logging:** records visits, repairs, and replacements on to the registry. A maintenance log which maintains the accuracy of all data sources keeping the as-built record aligned with what's actually installed.
-- **Historical database:** changes are recorded, not overwritten, every update to the registry preserves what came before. View the site as it is now, or reconstruct its state at any point in time. Version control for physical infrastructure.
+1. **Ingest existing handover packs:** Parse EPC SLDs, BOM spreadsheets, equipment datasheets, and CMMS logs using vision-language extraction and domain validation. No manual CAD redraws.
+2. **Reconcile source conflicts explicitly:** Cross-reference drawings against BOMs and datasheets. Exact matches resolve automatically; ambiguous tags, missing ratings, or SLD-vs-BOM discrepancies surface as structured review items.
+3. **Operate & query one live registry:**
+   * **Topology:** Navigable radial and orthogonal electrical hierarchy views with connected capacity rollups and point-in-time (`As of`) inspection.
+   * **Components:** Live, filterable Bill of Materials tracking installed units, spare stock, RMA status, and warranty expiries. Configurable down to specific sub-sections and exportable to CSV.
+   * **Ledger:** Immutable & bi-temporal history of site mutations, actors, and commissioning-to-present diffs.
+   * **Data & Due Diligence:** Data completeness overviews, flagging missing site context. Documentation due-diligence, flagging diffs between live site state and the state at time of commissioning.
+   * **Documents:** Source drawings, datasheets, and field records linked directly to the entities they substantiate.
+4. **Share & integrate:** Expose verified topology, point-in-time components, and typed equipment specifications via structured exports and API endpoints so forecasting models, analytics pipelines, O&M teams, and AI agents operate on live physical state rather than stale commissioning files.
 
-*Note: Lamina is an active, early-stage development. The features listed above are the first set of ideas implemented on top of the registry. The underlying architecture is open and adaptable, enabling expansion of features and refinement based on what proves to be most valuable.*
+---
 
-<br>
+## Repository Contents
 
-### Example Input
+This repository documents Lamina's domain architecture and publishes the typed equipment specification schemas used for validation and downstream data exports:
 
-**SLD**
-<p align="center">
-  <img src="assets/example_sld.png" alt="Example SLD" width="70%">
-  <br>
-  <em>Example SLD Input (100MWp)</em>
-</p>
+```text
+├── assets/
+│   ├── topology_view.png      # Platform topology interface
+│   ├── example_sld.png        # Sample EPC SLD input
+│   └── example_bom.png        # Sample EPC BOM input
+└── schemas/
+    └── specs.py               # Typed Pydantic equipment specification schemas
+```
 
-<br>
-
-**BOM**
-<p align="center">
-  <img src="assets/example_bom.png" alt="Example BOM" width="70%">
-  <br>
-  <em>Example BOM Input (100MWp)</em>
-</p>
-
-<br>
-<br>
+---
 
 <p align="center">
-  © 2026 Lamina / George Cooper. Built for technical validation and industry feedback.
+  © 2026 Lamina.
 </p>
